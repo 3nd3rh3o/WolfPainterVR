@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -13,28 +14,13 @@ public class Canvas : MonoBehaviour
     public float opacity;
     public float hardness;
 
-    [SerializeField]
-    private XRGrabInteractable penInteractable;
+    public bool UnBooleen;
 
     private int kernel;
     private Bounds meshBounds;
-    private bool interactPressed;
 
     [SerializeField, Min(0f)]
     private float contactTolerance = 0.01f;
-
-    private void Awake()
-    {
-        if (penInteractable == null && tip != null)
-        {
-            penInteractable = tip.GetComponentInParent<XRGrabInteractable>();
-        }
-
-        if (penInteractable == null)
-        {
-            Debug.LogError("Canvas requires the pencil tip to be on or below an XRGrabInteractable.", this);
-        }
-    }
 
     private void Start()
     {
@@ -44,45 +30,19 @@ public class Canvas : MonoBehaviour
         paintShader.SetTexture(kernel, "_Result", targetTexture);
     }
 
-    private void OnEnable()
-    {
-        if (penInteractable == null)
-        {
-            return;
-        }
-
-        penInteractable.activated.AddListener(OnPenActivated);
-        penInteractable.deactivated.AddListener(OnPenDeactivated);
-        penInteractable.selectExited.AddListener(OnPenSelectExited);
-    }
-
-    private void OnDisable()
-    {
-        if (penInteractable != null)
-        {
-            penInteractable.activated.RemoveListener(OnPenActivated);
-            penInteractable.deactivated.RemoveListener(OnPenDeactivated);
-            penInteractable.selectExited.RemoveListener(OnPenSelectExited);
-        }
-
-        interactPressed = false;
-    }
-
     private void Update()
     {
-        if (!IsTipTouchingCanvas(out Vector3 localPosition) || penInteractable == null || !penInteractable.isSelected || !interactPressed)
+        if (!(IsTipTouchingCanvas(out Vector3 localPosition) && UnBooleen))
         {
             return;
         }
 
         float u = (localPosition.x - meshBounds.min.x) / meshBounds.size.x;
         float v = (localPosition.z - meshBounds.min.z) / meshBounds.size.z;
-        if (u < 0f || u > 1f || v < 0f || v > 1f)
-        {
-            return;
-        }
 
         Vector2 pixelPosition = new Vector2(u * (targetTexture.width - 1), v * (targetTexture.height - 1));
+
+        Debug.Log("yay");
         
         paintShader.SetVector("_Position", new Vector4(pixelPosition.x, pixelPosition.y, 0f, 0f));
         paintShader.SetVector("_Color", color);
@@ -103,24 +63,8 @@ public class Canvas : MonoBehaviour
 
         Vector3 planePoint = transform.TransformPoint(meshBounds.center);
         Vector3 offset = tip.transform.position - planePoint;
-        float distanceFromPlane = Mathf.Abs(Vector3.Dot(offset, transform.up));
+        float distanceFromPlane = Mathf.Abs(Vector3.Dot(offset, transform.forward));
         bool touch = isWithinBounds && distanceFromPlane <= contactTolerance;
-        Debug.Log(distanceFromPlane);
         return touch;
-    }
-
-    private void OnPenActivated(ActivateEventArgs args)
-    {
-        interactPressed = true;
-    }
-
-    private void OnPenDeactivated(DeactivateEventArgs args)
-    {
-        interactPressed = false;
-    }
-
-    private void OnPenSelectExited(SelectExitEventArgs args)
-    {
-        interactPressed = false;
     }
 }
