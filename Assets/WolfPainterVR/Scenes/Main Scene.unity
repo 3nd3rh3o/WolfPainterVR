@@ -289,9 +289,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 798799267}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.016, y: 0.805, z: -2.52}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -509,6 +509,8 @@ MonoBehaviour:
   targetTexture: {fileID: 8400000, guid: d7ddd4231d80acb42a5145e389705cf7, type: 2}
   opacity: 0
   hardness: 0
+  UnBooleen: 1
+  contactTolerance: 0.1
 --- !u!1 &1703568385
 GameObject:
   m_ObjectHideFlags: 0
@@ -593,6 +595,14 @@ PrefabInstance:
     - target: {fileID: -7918335002988649766, guid: 71cffa8bb8bafd444ad7d95d02f4afe6, type: 3}
       propertyPath: m_LightProbeUsage
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5477749408508380018, guid: 71cffa8bb8bafd444ad7d95d02f4afe6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -5477749408508380018, guid: 71cffa8bb8bafd444ad7d95d02f4afe6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -4683669308469848369, guid: 71cffa8bb8bafd444ad7d95d02f4afe6, type: 3}
       propertyPath: m_LightProbeUsage
