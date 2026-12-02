@@ -47,6 +47,9 @@ public class AirDrawingPen : MonoBehaviour
     // Store original positions before interpolation.
     private List<Vector3> rawPoints = new List<Vector3>();
 
+    // Store completed strokes in creation order.
+    private List<StrokeRenderer> strokeHistory = new List<StrokeRenderer>();
+
     private void Start()
     {
         if (tip == null)
@@ -111,19 +114,29 @@ public class AirDrawingPen : MonoBehaviour
         CreateStroke(selectedMaterial);
     }
 
+
     public void StopDrawing()
     {
         isDrawing = false;
 
-        // Remove incomplete strokes.
-        if (currentStroke != null && rawPoints.Count < 2)
+        if (currentStroke != null)
         {
-            Destroy(currentStroke.gameObject);
+            if (rawPoints.Count < 2)
+            {
+                // Remove incomplete strokes.
+                Destroy(currentStroke.gameObject);
+            }
+            else
+            {
+                // Register the completed stroke.
+                strokeHistory.Add(currentStroke);
+            }
         }
 
         currentStroke = null;
         rawPoints.Clear();
     }
+
 
     // Set the color for future strokes.
     public void SetColor(Color newColor)
@@ -153,6 +166,54 @@ public class AirDrawingPen : MonoBehaviour
     public float GetWidth()
     {
         return width;
+    }
+
+
+
+    // Remove the most recent completed stroke.
+    [ContextMenu("Undo Last Stroke")]
+    public void Undo()
+    {
+        // Ignore undo while drawing.
+        if (isDrawing || currentStroke != null)
+        {
+            return;
+        }
+
+        while (strokeHistory.Count > 0)
+        {
+            int lastIndex = strokeHistory.Count - 1;
+
+            StrokeRenderer lastStroke = strokeHistory[lastIndex];
+
+            strokeHistory.RemoveAt(lastIndex);
+
+            if (lastStroke != null)
+            {
+                Destroy(lastStroke.gameObject);
+                return;
+            }
+        }
+    }
+
+
+    // Check whether a completed stroke can be removed.
+    public bool CanUndo()
+    {
+        if (isDrawing || currentStroke != null)
+        {
+            return false;
+        }
+
+        for (int i = strokeHistory.Count - 1; i >= 0; i--)
+        {
+            if (strokeHistory[i] != null)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 
