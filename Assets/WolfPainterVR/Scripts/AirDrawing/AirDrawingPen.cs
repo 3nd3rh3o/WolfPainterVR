@@ -10,6 +10,9 @@ public enum StrokeRenderMode
 
 public class AirDrawingPen : MonoBehaviour
 {
+    private const float MinWidth = 0.001f;
+    private const float MaxWidth = 0.1f;
+
     [Header("Pen")]
     [SerializeField] private Transform tip;
 
@@ -19,7 +22,8 @@ public class AirDrawingPen : MonoBehaviour
 
     [Header("Drawing settings")]
     [SerializeField] private Color color = Color.blue;
-    [SerializeField] private float width = 0.01f;
+    [SerializeField, Range(MinWidth, MaxWidth)]
+    private float width = 0.01f;
     [SerializeField] private float minDistance = 0.005f;
     [SerializeField] private Material lineMaterial;
     [SerializeField] private Material tubeMaterial;
@@ -133,6 +137,25 @@ public class AirDrawingPen : MonoBehaviour
         return color;
     }
 
+
+    // Set the width for future strokes.
+    public void SetWidth(float newWidth)
+    {
+        if (float.IsNaN(newWidth) || float.IsInfinity(newWidth))
+        {
+            return;
+        }
+
+        width = Mathf.Clamp(newWidth, MinWidth, MaxWidth);
+    }
+
+    // Return the current pen width.
+    public float GetWidth()
+    {
+        return width;
+    }
+
+
     private void CreateStroke(Material material)
     {
         rawPoints.Clear();
@@ -165,6 +188,7 @@ public class AirDrawingPen : MonoBehaviour
                 break;
         }
 
+        SetWidth(width);
         currentStroke.Initialize(material, color, width);
 
         AddPoint(tip.position);
