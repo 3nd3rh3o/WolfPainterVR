@@ -8,10 +8,7 @@ public class CanvasScript : MonoBehaviour
 
     [Header("Drawing settings")]
     [SerializeField] public Color color = Color.blue;
-    [SerializeField, Min(1)] public int width = 1;
-    [SerializeField, Range(0f, 1f)] public float opacity = 1f;
-    [SerializeField, Range(0f, 1f)] public float hardness = 1f;
-    [SerializeField, Min(0.01f)] private float contactTolerance = 0.01f;
+    [SerializeField] private CanvasSO canvasSettings;
 
     [Header("Drawing state")]
     [SerializeField] public bool isDrawing;
@@ -86,9 +83,9 @@ public class CanvasScript : MonoBehaviour
         paintShader.SetTexture(kernel, "_Result", targetTexture);
         paintShader.SetVector("_Position", new Vector4(pixelPosition.x, pixelPosition.y, 0f, 0f));
         paintShader.SetVector("_Color", color);
-        paintShader.SetFloat("_Size", width);
-        paintShader.SetFloat("_Opacity", opacity);
-        paintShader.SetFloat("_Hardness", hardness);
+        paintShader.SetFloat("_Size", canvasSettings.width);
+        paintShader.SetFloat("_Opacity", canvasSettings.opacity);
+        paintShader.SetFloat("_Hardness", canvasSettings.hardness);
         paintShader.Dispatch(kernel, targetTexture.width / 8, targetTexture.height / 8, 1);
     }
 

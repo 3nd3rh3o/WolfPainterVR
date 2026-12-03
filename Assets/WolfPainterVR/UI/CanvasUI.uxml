@@ -1,0 +1,17 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Slider label="Radius" value="1" high-value="100" data-source-type="CanvasScript, Assembly-CSharp" data-source-path="width" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings">
+        <Bindings>
+            <ui:DataBinding property="value" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="width" binding-mode="TwoWay"/>
+        </Bindings>
+    </ui:Slider>
+    <ui:Slider label="Opacity" value="0" high-value="1" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="opacity">
+        <Bindings>
+            <ui:DataBinding property="value" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="opacity" binding-mode="TwoWay"/>
+        </Bindings>
+    </ui:Slider>
+    <ui:Slider label="Hardness" value="42" high-value="1" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="hardness">
+        <Bindings>
+            <ui:DataBinding property="value" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="hardness" binding-mode="TwoWay"/>
+        </Bindings>
+    </ui:Slider>
+</ui:UXML>
