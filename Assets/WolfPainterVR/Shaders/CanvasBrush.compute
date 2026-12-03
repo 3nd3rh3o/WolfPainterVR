@@ -8,7 +8,25 @@ float _Opacity;
 float _Hardness;
 
 [numthreads(8, 8, 1)]
-void CSMain(uint3 dispatchThreadId : SV_DispatchThreadID)
+void CSMain(uint2 dispatchThreadId : SV_DispatchThreadID)
 {
-    // idk what I should put...
+    uint width, height;
+    _Result.GetDimensions(width, height);
+    if (dispatchThreadId.x >= width || dispatchThreadId.y >= height)
+        return;
+
+    float2 pixelPos = dispatchThreadId.xy;
+    float2 diff = pixelPos - _Position;
+    float dist = length(diff);
+    if (dist > _Size)
+        return;
+    else
+    {
+        float innerRadius = _Size * saturate(_Hardness);
+        float mask = dist <= innerRadius ? 1.0 : 1.0 - smoothstep(innerRadius, _Size, dist);
+        float alpha = mask * saturate(_Opacity);
+        float4 existingColor = _Result[dispatchThreadId];
+        float4 newColor = lerp(existingColor, _Color, alpha);
+        _Result[dispatchThreadId] = newColor;
+    }
 }

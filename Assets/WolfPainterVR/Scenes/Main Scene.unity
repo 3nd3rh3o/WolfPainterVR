@@ -290,7 +290,7 @@ Transform:
   m_GameObject: {fileID: 798799267}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.016, y: 0.805, z: -2.52}
+  m_LocalPosition: {x: 0.015, y: 0.907, z: -2.946}
   m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -388,7 +388,7 @@ GameObject:
   - component: {fileID: 1595159650}
   - component: {fileID: 1595159649}
   - component: {fileID: 1595159652}
-  - component: {fileID: 1595159648}
+  - component: {fileID: 1595159653}
   m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
@@ -396,28 +396,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!64 &1595159648
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1595159647}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &1595159649
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -443,7 +421,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: ba57fe8f1aaf49241834ad89403c4073, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -484,7 +462,7 @@ Transform:
   m_GameObject: {fileID: 1595159647}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 1, z: -3}
+  m_LocalPosition: {x: 0, y: 1, z: -3.118}
   m_LocalScale: {x: 0.16, y: 1, z: 0.09}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -508,11 +486,31 @@ MonoBehaviour:
   opacity: 0
   hardness: 0
   contactTolerance: 0.1
-  isDrawing: 0
-  kernel: 0
+  isDrawing: 1
   paintShader: {fileID: 7200000, guid: c6cfd544fa054f108b89c3e1f37f4c10, type: 3}
   targetTexture: {fileID: 8400000, guid: d7ddd4231d80acb42a5145e389705cf7, type: 2}
-  meshCollider: {fileID: 0}
+  collider: {fileID: 0}
+--- !u!65 &1595159653
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595159647}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 9.999999, y: 0.072578885, z: 10.000001}
+  m_Center: {x: 0, y: 0.008270753, z: -2.9330517e-16}
 --- !u!1 &1703568385
 GameObject:
   m_ObjectHideFlags: 0
