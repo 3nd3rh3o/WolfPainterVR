@@ -1,49 +1,50 @@
-using NUnit.Framework.Constraints;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshCollider))]
 public class Canvas : MonoBehaviour
 {
-    public GameObject tip;
-    public Color color;
-    public float width;
-    public ComputeShader paintShader;
-    public RenderTexture targetTexture;
-    public float opacity;
-    public float hardness;
+    [Header("Pen")]
+    [SerializeField] public GameObject tip;
 
-    public bool UnBooleen;
+    [Header("Drawing settings")]
+    [SerializeField] public Color color = Color.blue;
+    [SerializeField, Min(1)] public int width = 1;
+    [SerializeField, Range(0f, 1f)] public float opacity = 1f;
+    [SerializeField, Range(0f, 1f)] public float hardness = 1f;
+    [SerializeField, Min(0.01f)] private float contactTolerance = 0.01f;
 
-    private int kernel;
-    private Bounds meshBounds;
+    [Header("Drawing state")]
+    [SerializeField] public bool isDrawing;
 
-    [SerializeField, Min(0f)]
-    private float contactTolerance = 0.01f;
+    [Header("Compute shader")]
+    [SerializeField] private int kernel;
+    [SerializeField] public ComputeShader paintShader;
+
+    [Header("Texture")]
+    [SerializeField] public RenderTexture targetTexture;
+
+    [Header("Collider")]
+    [SerializeField] private MeshCollider meshCollider;
 
     private void Start()
     {
-        Mesh mesh = GetComponent<MeshFilter>().sharedMesh;
-        meshBounds = mesh.bounds;
+        if (tip == null)
+        {
+            Debug.LogError("Pen tip is missing.");
+            enabled = false;
+        }
+        meshCollider = GetComponent<MeshCollider>();
         kernel = paintShader.FindKernel("CSMain");
         paintShader.SetTexture(kernel, "_Result", targetTexture);
     }
 
     private void Update()
     {
-        if (!(IsTipTouchingCanvas(out Vector3 localPosition) && UnBooleen))
+        if (!(isDrawing && TryGetTouchPixelPosition(out Vector2 pixelPosition)))
         {
             return;
         }
 
-        float u = (localPosition.x - meshBounds.min.x) / meshBounds.size.x;
-        float v = (localPosition.z - meshBounds.min.z) / meshBounds.size.z;
-
-        Vector2 pixelPosition = new Vector2(u * (targetTexture.width - 1), v * (targetTexture.height - 1));
-
-        Debug.Log("yay");
-        
         paintShader.SetVector("_Position", new Vector4(pixelPosition.x, pixelPosition.y, 0f, 0f));
         paintShader.SetVector("_Color", color);
         paintShader.SetFloat("_Size", width);
@@ -52,19 +53,18 @@ public class Canvas : MonoBehaviour
         paintShader.Dispatch(kernel, 32, 32, 1);
     }
 
-    private bool IsTipTouchingCanvas(out Vector3 localPosition)
+    private bool TryGetTouchPixelPosition(out Vector2 pixelPosition)
     {
-        localPosition = transform.InverseTransformPoint(tip.transform.position);
-        bool isWithinBounds =
-            localPosition.x >= meshBounds.min.x &&
-            localPosition.x <= meshBounds.max.x &&
-            localPosition.z >= meshBounds.min.z &&
-            localPosition.z <= meshBounds.max.z;
+        Ray ray = new Ray(tip.transform.position + transform.up * contactTolerance, -transform.up);
+        if (!meshCollider.Raycast(ray, out RaycastHit hit, contactTolerance * 2))
+        {
+            pixelPosition = default;
+            return false;
+        }
 
-        Vector3 planePoint = transform.TransformPoint(meshBounds.center);
-        Vector3 offset = tip.transform.position - planePoint;
-        float distanceFromPlane = Mathf.Abs(Vector3.Dot(offset, transform.forward));
-        bool touch = isWithinBounds && distanceFromPlane <= contactTolerance;
-        return touch;
+        pixelPosition = new Vector2(
+            hit.textureCoord.x * (targetTexture.width - 1),
+            hit.textureCoord.y * (targetTexture.height - 1));
+        return true;
     }
 }
