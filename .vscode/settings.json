@@ -67,5 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "WolfPainterVR.slnx"
+    "dotnet.defaultSolution": "WolfPainterVR.slnx",
+    "dotnet.preferCSharpExtension": true
 }
