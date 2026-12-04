@@ -1,4 +1,3 @@
-
 using UnityEditor;
 using UnityEngine;
 
@@ -12,9 +11,8 @@ public class AirDrawingPenEditor : Editor
 
         AirDrawingPen pen = (AirDrawingPen)target;
 
-        // Only display Undo in drawing mode during Play Mode.
-        if (!Application.isPlaying ||
-            pen.GetPenMode() != PenMode.Draw)
+        // Only display Undo during Play Mode.
+        if (!Application.isPlaying)
         {
             return;
         }
