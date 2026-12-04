@@ -7,7 +7,6 @@ public class CanvasScript : MonoBehaviour
     [SerializeField] public GameObject tip;
 
     [Header("Drawing settings")]
-    [SerializeField] public Color color = Color.blue;
     [SerializeField] private CanvasSO canvasSettings;
 
     [Header("Drawing state")]
@@ -82,9 +81,9 @@ public class CanvasScript : MonoBehaviour
         }
         paintShader.SetTexture(kernel, "_Result", targetTexture);
         paintShader.SetVector("_Position", new Vector4(pixelPosition.x, pixelPosition.y, 0f, 0f));
-        paintShader.SetVector("_Color", color);
+        paintShader.SetVector("_Color", canvasSettings.color);
         paintShader.SetFloat("_Size", canvasSettings.width);
-        paintShader.SetFloat("_Opacity", canvasSettings.opacity);
+        paintShader.SetFloat("_Opacity", canvasSettings.color.a);
         paintShader.SetFloat("_Hardness", canvasSettings.hardness);
         paintShader.Dispatch(kernel, targetTexture.width / 8, targetTexture.height / 8, 1);
     }

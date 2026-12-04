@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:wp="WolfPainterVR.UI" editor-extension-mode="False">
+    <ui:VisualElement style="padding-left: 16px; padding-right: 16px; padding-top: 16px; padding-bottom: 16px; width: 340px; background-color: rgb(238, 238, 238);">
+        <wp:ColorPicker name="paint-color" label="Color" value="#FF8040CC" wheel-size="224">
+            <Bindings>
+                <ui:DataBinding property="value" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="color" binding-mode="TwoWay"/>
+            </Bindings>
+        </wp:ColorPicker>
+    </ui:VisualElement>
+</ui:UXML>

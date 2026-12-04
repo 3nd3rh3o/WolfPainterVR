@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b58f3be3269d884fbd60c255793de37, type: 3}
   m_Name: CanvasSettings
   m_EditorClassIdentifier: Assembly-CSharp::CanvasSO
+  color: {r: 0, g: 0, b: 0, a: 1}
   width: 10
-  opacity: 1
   hardness: 1

@@ -4,14 +4,16 @@
             <ui:DataBinding property="value" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="width" binding-mode="TwoWay"/>
         </Bindings>
     </ui:Slider>
-    <ui:Slider label="Opacity" value="0" high-value="1" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="opacity">
-        <Bindings>
-            <ui:DataBinding property="value" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="opacity" binding-mode="TwoWay"/>
-        </Bindings>
-    </ui:Slider>
     <ui:Slider label="Hardness" value="42" high-value="1" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="hardness">
         <Bindings>
             <ui:DataBinding property="value" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="hardness" binding-mode="TwoWay"/>
         </Bindings>
     </ui:Slider>
+    <ui:VisualElement style="padding-left: 16px; padding-right: 16px; padding-top: 16px; padding-bottom: 16px; width: 340px; background-color: rgba(238, 238, 238, 0);">
+        <WolfPainterVR.UI.ColorPicker name="paint-color" label="Color" value="#FF8040CC" wheel-size="224">
+            <Bindings>
+                <ui:DataBinding property="value" data-source="project://database/Assets/WolfPainterVR/SO/CanvasSettings.asset?fileID=11400000&amp;guid=d0591373b0c70ea468b64a2c9c5c60ee&amp;type=2#CanvasSettings" data-source-path="color" binding-mode="TwoWay"/>
+            </Bindings>
+        </WolfPainterVR.UI.ColorPicker>
+    </ui:VisualElement>
 </ui:UXML>
