@@ -7,6 +7,12 @@ public enum StrokeRenderMode
     LineRenderer,
     TubeMesh
 }
+public enum PenMode
+{
+    Draw,
+    Erase
+}
+
 
 public class AirDrawingPen : MonoBehaviour
 {
@@ -38,10 +44,21 @@ public class AirDrawingPen : MonoBehaviour
     [SerializeField, Range(1, 20)]
     private int subdivisions = 5;
 
+
+    [Header("Eraser settings")]
+    [SerializeField] private PenMode penMode = PenMode.Draw;
+
+    [SerializeField, Range(0.005f, 0.2f)]
+    private float eraserRadius = 0.03f;
+
+    [SerializeField] private bool isErasing = false;
+
+
     [Header("Drawing state")]
     [SerializeField] private bool isDrawing = false;
 
     private StrokeRenderer currentStroke;
+    private float currentStrokeWidth;
     private Vector3 lastPosition;
 
     // Store original positions before interpolation.
@@ -61,6 +78,26 @@ public class AirDrawingPen : MonoBehaviour
 
     private void Update()
     {
+        // Handle eraser mode.
+        if (penMode == PenMode.Erase)
+        {
+            if (isDrawing || currentStroke != null)
+            {
+                StopDrawing();
+            }
+
+            if (isErasing)
+            {
+                EraseClosestStroke();
+            }
+
+            return;
+        }
+
+        // Disable erasing in drawing mode.
+        isErasing = false;
+
+        // Handle drawing mode.
         if (!isDrawing)
         {
             if (currentStroke != null)
@@ -84,15 +121,19 @@ public class AirDrawingPen : MonoBehaviour
         Vector3 currentPosition = tip.position;
 
         // Sample a point only after sufficient movement.
-        if (Vector3.Distance(lastPosition, currentPosition) >= minDistance)
+        if (Vector3.Distance(lastPosition, currentPosition)
+            >= minDistance)
         {
             AddPoint(currentPosition);
         }
     }
 
+
     public void StartDrawing()
     {
-        if (currentStroke != null || tip == null)
+        if (penMode != PenMode.Draw ||
+            currentStroke != null ||
+            tip == null)
         {
             return;
         }
@@ -168,14 +209,14 @@ public class AirDrawingPen : MonoBehaviour
         return width;
     }
 
-
-
     // Remove the most recent completed stroke.
-    [ContextMenu("Undo Last Stroke")]
     public void Undo()
     {
         // Ignore undo while drawing.
-        if (isDrawing || currentStroke != null)
+        if (penMode != PenMode.Draw ||
+            isDrawing ||
+            currentStroke != null ||
+            isErasing)
         {
             return;
         }
@@ -200,7 +241,10 @@ public class AirDrawingPen : MonoBehaviour
     // Check whether a completed stroke can be removed.
     public bool CanUndo()
     {
-        if (isDrawing || currentStroke != null)
+        if (penMode != PenMode.Draw ||
+            isDrawing ||
+            currentStroke != null ||
+            isErasing)
         {
             return false;
         }
@@ -215,6 +259,106 @@ public class AirDrawingPen : MonoBehaviour
 
         return false;
     }
+
+
+    // Change the current pen mode.
+    public void SetPenMode(PenMode newMode)
+    {
+        if (penMode == newMode)
+        {
+            return;
+        }
+
+        StopDrawing();
+        StopErasing();
+
+        penMode = newMode;
+    }
+
+
+    // Return the current pen mode.
+    public PenMode GetPenMode()
+    {
+        return penMode;
+    }
+
+
+    // Enable erasing.
+    public void StartErasing()
+    {
+        if (penMode != PenMode.Erase || tip == null)
+        {
+            return;
+        }
+
+        isErasing = true;
+    }
+
+
+    // Disable erasing.
+    public void StopErasing()
+    {
+        isErasing = false;
+    }
+
+
+    // Remove the closest stroke within the eraser radius.
+    private void EraseClosestStroke()
+    {
+        if (tip == null)
+        {
+            return;
+        }
+
+        int closestIndex = -1;
+        float closestDistance = float.PositiveInfinity;
+
+        Vector3 eraserPosition = tip.position;
+
+        // Search completed strokes.
+        for (int i = strokeHistory.Count - 1; i >= 0; i--)
+        {
+            StrokeRenderer stroke = strokeHistory[i];
+
+            // Remove invalid references.
+            if (stroke == null)
+            {
+                strokeHistory.RemoveAt(i);
+
+                if (closestIndex > i)
+                {
+                    closestIndex--;
+                }
+
+                continue;
+            }
+
+            float distance = stroke.DistanceToStroke(
+                eraserPosition
+            );
+
+            if (distance <= eraserRadius &&
+                distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestIndex = i;
+            }
+        }
+
+        if (closestIndex == -1)
+        {
+            return;
+        }
+
+        StrokeRenderer closestStroke =
+            strokeHistory[closestIndex];
+
+        // Update the history before destroying the stroke.
+        strokeHistory.RemoveAt(closestIndex);
+
+        Destroy(closestStroke.gameObject);
+    }
+
 
 
     private void CreateStroke(Material material)
@@ -250,7 +394,14 @@ public class AirDrawingPen : MonoBehaviour
         }
 
         SetWidth(width);
-        currentStroke.Initialize(material, color, width);
+
+        currentStrokeWidth = width;
+
+        currentStroke.Initialize(
+            material,
+            color,
+            currentStrokeWidth
+        );
 
         AddPoint(tip.position);
     }
@@ -281,5 +432,30 @@ public class AirDrawingPen : MonoBehaviour
 
         // Delegate geometry updates to the rendering strategy.
         currentStroke.UpdateStroke(displayPoints);
+
+        // Store the geometry for eraser detection.
+        currentStroke.SetStrokeGeometry(
+            displayPoints,
+            currentStrokeWidth
+        );
     }
+
+
+
+    // Display the eraser detection radius in the Scene view.
+    private void OnDrawGizmosSelected()
+    {
+        if (tip == null || penMode != PenMode.Erase)
+        {
+            return;
+        }
+
+        Gizmos.color = Color.red;
+
+        Gizmos.DrawWireSphere(
+            tip.position,
+            eraserRadius
+        );
+    }
+
 }
